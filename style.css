@@ -1,0 +1,412 @@
+/* ==========================================
+   01. アプリ全体の基本設定
+========================================== */
+
+/* すべての要素のサイズ計算方法を統一する */
+* {
+    box-sizing: border-box;
+}
+
+body {
+
+    /* 基本の文字設定 */
+    font-family: sans-serif;
+    font-size: 30px;
+
+    /* 背景色と基本文字色 */
+    background-color: #121212;
+    color: #FFFFFF;
+
+    /* アプリ全体の横幅と最大横幅 */
+    width: 100%;
+    max-width: 600px;
+
+    /* アプリ全体の高さ */
+    height: 100vh;
+    height: 100dvh;
+
+    /* アプリを画面中央に配置する */
+    margin: 0 auto;
+
+    /* 画面端からの余白を自動調整する */
+    padding: clamp(10px, 3vw, 20px);
+
+    /* 各グループを縦方向に配置する */
+    display: flex;
+    flex-direction: column;
+
+    /* 画面全体のスクロールを禁止する */
+    overflow: hidden;
+
+}
+
+/* body直下の要素が縮まないようにする */
+body > * {
+    flex-shrink: 0;
+}
+
+
+/* ==========================================
+   02. 入力欄とボタンの共通設定
+========================================== */
+
+/* すべての入力欄 */
+input {
+
+    /* 背景色と文字色 */
+    background-color: #222222;
+    color: #FFFFFF;
+
+    /* 枠線と角の丸み */
+    border: 1px solid #444444;
+    border-radius: 8px;
+
+    /* 内側の余白 */
+    padding: 12px;
+
+    /* 基本文字サイズ */
+    font-size: 30px;
+
+}
+
+/* すべてのボタン */
+button {
+
+    /* 背景色と文字色 */
+    background-color: #262626;
+    color: #FFFFFF;
+
+    /* 枠線と角の丸み */
+    border: 1px solid #444444;
+    border-radius: 8px;
+
+    /* 内側の余白 */
+    padding: 12px;
+
+    /* 基本文字サイズ */
+    font-size: 30px;
+
+    /* マウスを合わせたときのカーソル */
+    cursor: pointer;
+
+}
+
+
+/* ==========================================
+   03. アプリタイトル
+========================================== */
+
+h1 {
+
+    /* 画面幅に応じて文字サイズを調整する */
+    font-size: clamp(22px, 6vw, 36px);
+
+    /* 中央揃え */
+    text-align: center;
+
+    /* 上下の余白 */
+    margin: 8px 0 20px;
+
+}
+
+
+/* ==========================================
+   04. 品番・色の入力エリア
+========================================== */
+
+/* 品番と色の入力グループの共通配置 */
+.product-entry,
+.color-entry {
+
+    /* 要素を横並びにする */
+    display: flex;
+
+    /* 高さ方向の位置を中央に揃える */
+    align-items: center;
+
+    /* 要素同士の間隔 */
+    gap: 8px;
+
+    /* 下側の余白 */
+    margin-bottom: 8px;
+
+}
+
+/* 品番と色のラベル */
+.product-entry label,
+.color-entry label {
+
+    /* ラベルの横幅を統一する */
+    width: 60px;
+
+    /* ラベルが縮むのを防ぐ */
+    flex-shrink: 0;
+
+}
+
+/* 品番の入力欄 */
+#productCode {
+
+    /* 残りの横幅に合わせて伸縮する */
+    flex: 1;
+    width: auto;
+    min-width: 0;
+
+    /* 文字サイズを自動調整する */
+    font-size: clamp(22px, 6vw, 30px);
+
+    /* 文字を太くする */
+    font-weight: bold;
+
+    /* 文字を中央に配置する */
+    text-align: center;
+
+}
+
+/* 色名の入力欄 */
+#colorName {
+
+    /* 残りの横幅に合わせて伸縮する */
+    flex: 1;
+    min-width: 0;
+
+    /* 文字サイズを自動調整する */
+    font-size: clamp(20px, 4.5vw, 30px);
+
+    /* 文字を太くする */
+    font-weight: bold;
+
+    /* 文字を中央に配置する */
+    text-align: center;
+
+}
+
+/* 色の追加ボタン */
+#addColor {
+
+    /* ボタンが縮むのを防ぐ */
+    flex-shrink: 0;
+
+    /* 文字サイズを自動調整する */
+    font-size: clamp(20px, 4.5vw, 30px);
+
+}
+
+
+/* ==========================================
+   05. 合計枚数の表示
+========================================== */
+
+/* 合計枚数の見出し */
+h2 {
+
+    /* 見出しの文字サイズ */
+    font-size: 18px;
+
+    /* 上下の余白 */
+    margin: 16px 0 4px;
+
+}
+
+/* 合計枚数の数字 */
+#totalCount {
+
+    /* 数字の大きさを自動調整する */
+    font-size: clamp(20px, 10vw, 30px);
+
+    /* 数字を太くする */
+    font-weight: bold;
+
+}
+
+
+/* ==========================================
+   06. 色一覧とスクロール設定
+========================================== */
+
+#colorList {
+
+    /* 色を縦方向に並べる */
+    display: flex;
+    flex-direction: column;
+
+    /* 各行の間隔 */
+    gap: 6px;
+
+    /* 画面内の残りのスペースを使用する */
+    flex: 1;
+
+    /* 必要に応じて高さを縮められるようにする */
+    min-height: 0;
+
+    /* 縦方向だけスクロールを許可する */
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    /* スクロール操作が外側に伝わるのを防ぐ */
+    overscroll-behavior: contain;
+
+    /* 上部の余白 */
+    margin-top: 12px;
+
+}
+
+/* 色名と数量をまとめた各行 */
+.color-row {
+
+    /* 色名と数量を横並びにする */
+    display: flex;
+
+    /* 高さ方向の位置を揃える */
+    align-items: center;
+
+    /* 要素同士の間隔 */
+    gap: 8px;
+
+    /* 色が増えても各行の高さを維持する */
+    flex-shrink: 0;
+
+}
+
+/* 色の選択ボタン */
+.color-row button {
+
+    /* 残りの横幅に合わせて伸縮する */
+    flex: 1;
+    min-width: 0;
+
+    /* 長い色名は折り返す */
+    overflow-wrap: anywhere;
+
+    /* 文字を左揃えにする */
+    text-align: left;
+
+    /* 文字サイズを自動調整する */
+    font-size: clamp(25px, 5vw, 32px);
+
+    /* 内側の余白 */
+    padding: 8px 12px;
+
+    /* ボタンの最低高さ */
+    min-height: 60px;
+
+}
+
+/* 選択中の色ボタン */
+#colorList button.selected {
+
+    /* 選択中のボタンを青く表示する */
+    background-color: #2563EB;
+    border-color: #2563EB;
+
+}
+
+/* 色ごとの数量入力欄 */
+.color-row input {
+
+    /* 横幅を画面サイズに応じて調整する */
+    width: clamp(90px, 28vw, 150px);
+
+    /* 入力欄が縮みすぎるのを防ぐ */
+    flex-shrink: 0;
+
+    /* 数字を右揃えにする */
+    text-align: right;
+
+    /* 数字の大きさと太さ */
+    font-size: clamp(20px, 6vw, 32px);
+    font-weight: bold;
+
+    /* 内側の余白 */
+    padding: 8px;
+
+    /* 入力欄の最低高さ */
+    min-height: 44px;
+
+}
+
+
+/* ==========================================
+   07. 数量の加算ボタン
+========================================== */
+
+/* 加算ボタン全体の配置 */
+#countButtons {
+
+    /* 格子状に配置する */
+    display: grid;
+
+    /* 横4列を均等な幅で配置する */
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    /* ボタン同士の間隔を自動調整する */
+    gap: clamp(4px, 2vw, 10px);
+
+    /* 上部の余白 */
+    margin-top: 16px;
+
+}
+
+/* 加算ボタンの個別設定 */
+#countButtons button {
+
+    /* ボタンの高さを自動調整する */
+    height: clamp(56px, 16vw, 80px);
+
+    /* 数字の大きさを自動調整する */
+    font-size: clamp(22px, 7vw, 40px);
+
+    /* 数字を太くする */
+    font-weight: bold;
+
+    /* 内側の余白 */
+    padding: 4px;
+
+}
+
+
+/* ==========================================
+   08. リセットボタン
+========================================== */
+
+#resetButton {
+
+    /* 横幅いっぱいに広げる */
+    width: 100%;
+
+    /* 上部の余白 */
+    margin-top: 20px;
+
+    /* ボタンの高さ */
+    height: 48px;
+
+    /* リセットを識別する赤色の背景 */
+    background-color: #8B2020;
+
+    /* 文字の大きさと太さ */
+    font-size: 18px;
+    font-weight: bold;
+
+}
+
+
+/* ==========================================
+   09. 画面の高さが小さい場合の例外設定
+========================================== */
+
+@media (max-height: 560px) {
+
+    /* 横向き画面などでは全体のスクロールを許可する */
+    body {
+        height: auto;
+        min-height: 100dvh;
+        overflow-y: auto;
+    }
+
+    /* 色一覧の高さを制限する */
+    #colorList {
+        flex: none;
+        max-height: 160px;
+    }
+
+}
