@@ -377,12 +377,11 @@ user-select: none;
 ========================================== */
 
 #resetButton {
-
     /* 横幅いっぱいに広げる */
     width: 100%;
 
     /* 上部の余白 */
-    margin-top: 0px;
+    margin-top: 20spx;
 
     /* ボタンの高さ */
     height: 40px;
@@ -393,7 +392,6 @@ user-select: none;
     /* 文字の大きさと太さ */
     font-size: 18px;
     font-weight: bold;
-
 }
 
 
@@ -416,4 +414,63 @@ user-select: none;
         max-height: 160px;
     }
 
+}
+/* ==========================================
+   10. 結果確認・画面拡大モード
+========================================== */
+
+/* 拡大ボタンのデザイン */
+#expandButton {
+
+    /* ボタンが縮むのを防ぐ */
+    flex-shrink: 0;
+
+    /* 文字サイズ */
+    font-size: 25px;
+
+    /* 内側の余白 */
+    padding: 12px;
+
+    /* ダブルタップによる拡大を防止する */
+    touch-action: manipulation;
+
+}
+
+/* 拡大モード中は加算ボタンを非表示にする */
+body.expanded #countButtons {
+    display: none;
+}
+
+/* 拡大モード中は色の追加欄を非表示にする */
+body.expanded .color-entry {
+    display: none;
+}
+
+/* 拡大モード中はリセットボタンを非表示にする */
+body.expanded #resetButton {
+    display: none;
+}
+
+/* 拡大モード中は切り替えボタンを青くする */
+body.expanded #expandButton {
+    background-color: #2563EB;
+}
+
+/* 拡大モード中は色一覧の間隔を狭くする */
+body.expanded #colorList {
+    gap: 4px;
+}
+
+/* 拡大モード中は各色のボタンを小さくする */
+body.expanded .color-row button {
+    min-height: 36px;
+    font-size: 20px;
+    padding: 6px 10px;
+}
+
+/* 拡大モード中は数量入力欄も小さくする */
+body.expanded .color-row input {
+    min-height: 36px;
+    font-size: 20px;
+    padding: 6px;
 }

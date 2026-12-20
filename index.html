@@ -11,7 +11,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- ブラウザのタブに表示されるページ名 -->
-    <title>検数カウンター</title>
+      <title>検数カウンター</title>
 
         <!-- 外部のCSSファイルを読み込み、画面のデザインを適用する -->
     <link rel="stylesheet" href="style.css">
@@ -20,17 +20,19 @@
 <!-- ここから実際にブラウザに表示される内容 -->
 <body></body>
 
-    <!-- アプリのメイン見出しを表示する -->
-    <h1>検数カウンター</h1>
-
-    <!-- 品番のラベルと入力欄をグループにまとめる -->
+<!-- 品番入力グループ -->
 <div class="product-entry">
 
     <!-- 品番の項目名 -->
     <label for="productCode">品番</label>
 
-    <!-- 品番の入力欄 -->
+    <!-- 品番入力欄 -->
     <input type="text" id="productCode" placeholder="品番を入力">
+
+    <!-- 結果確認画面への切り替えボタン -->
+    <button type="button" id="expandButton" aria-pressed="false">
+        拡大
+    </button>
 
 </div>
 

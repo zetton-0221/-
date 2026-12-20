@@ -188,3 +188,24 @@ resetButton.addEventListener("click", function () {
     location.reload();
 
 });
+// 拡大ボタンを取得する
+const expandButton = document.getElementById("expandButton");
+
+// 拡大ボタンが押されたときの処理
+expandButton.addEventListener("click", function () {
+
+    // bodyのexpandedクラスを付け外しする
+    const isExpanded = document.body.classList.toggle("expanded");
+
+    // 現在の状態に応じてボタンの文字を変更する
+    expandButton.textContent = isExpanded ? "戻す" : "拡大";
+
+    // ボタンの選択状態を設定する
+    expandButton.setAttribute("aria-pressed", isExpanded);
+
+    // 拡大したときは色一覧の先頭を表示する
+    if (isExpanded) {
+        colorList.scrollTop = 0;
+    }
+
+});
