@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+
+<!-- ページの使用言語を日本語に設定する -->
+<html lang="ja">
+
+<head>
+    <!-- 文字コードを指定し、日本語の文字化けを防ぐ -->
+    <meta charset="UTF-8">
+
+    <!-- スマートフォンの画面幅に合わせて表示する -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ブラウザのタブに表示されるページ名 -->
+      <title>検数カウンター</title>
+
+        <!-- 外部のCSSファイルを読み込み、画面のデザインを適用する -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<!-- ここから実際にブラウザに表示される内容 -->
+<body>
+<!-- ======================================
+     入荷・出荷の画面切り替え
+======================================= -->
+
+<nav class="mode-switch">
+    
+    <!-- 現在表示中の画面 -->
+    <span class="mode-link active" aria-current="page">
+        入荷
+    </span>
+
+    <!-- 出荷カウンターへの移動 -->
+<a href="../shipping/index.html" class="mode-link">
+    出荷
+</a>
+
+</nav>
+<!-- 品番入力グループ -->
+<div class="product-entry">
+
+    <!-- 品番の項目名 -->
+    <label for="productCode">品番</label>
+
+    <!-- 品番入力欄 -->
+    <input type="text" id="productCode" placeholder="品番を入力">
+
+    <!-- 結果確認画面への切り替えボタン -->
+    <button type="button" id="expandButton" aria-pressed="false">
+        拡大
+    </button>
+
+</div>
+
+
+
+        <!-- 色の入力欄と追加ボタンのグループ -->
+<div class="color-entry">
+
+    <label for="colorName">色　</label>
+    <input type="text" id="colorName" placeholder="色名を入力">
+    <button id="addColor">追加</button>
+
+</div>
+    </div>
+<!-- 合計枚数を表示するエリア -->
+    <div>
+        <h2>合計枚数</h2>
+
+        <!-- JavaScriptで計算した合計枚数を表示する -->
+        <!-- 初期値は0枚に設定する -->
+        <span id="totalCount">0</span> 枚
+    </div>
+
+
+    <!-- 登録した色と、それぞれの枚数を表示するエリア -->
+    <div id="colorList">
+
+        <!-- ここにJavaScriptで色と数量を追加していく -->
+
+    </div>
+
+
+    <!-- 数量を加算するボタンをまとめたエリア -->
+    <div id="countButtons">
+
+        <!--
+            data-count：ボタンを押した際に加算する数量
+            JavaScriptでこの値を取得して計算する
+        -->
+        <button data-count="1">+1</button>
+        <button data-count="5">+5</button>
+        <button data-count="10">+10</button>
+        <button data-count="15">+15</button>
+        <button data-count="20">+20</button>
+        <button data-count="30">+30</button>
+        <button data-count="40">+40</button>
+        <button data-count="50">+50</button>
+
+    </div>
+
+    <!-- 次の検数を始めるためのリセットボタン -->
+　　<button id="resetButton">リセット</button>
+
+        <!-- 外部のJavaScriptファイルを読み込む -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+
+<!-- ページの使用言語を日本語に設定する -->
+<html lang="ja">
+
+<head>
+
+    <!-- 日本語の文字化けを防ぐ -->
+    <meta charset="UTF-8">
+
+    <!-- スマートフォンの画面幅に合わせる -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- CSSファイルを読み込む -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<!-- 初期状態を出荷予定数量の登録画面にする -->
+<body data-mode="setup">
+
+    <!-- ======================================
+     入荷・出荷の画面切り替え
+======================================= -->
+
+<nav class="mode-switch">
+
+    <!-- 入荷カウンターへの移動 -->
+    <a href="../arrival/index.html" class="mode-link">
+    入荷
+</a>
+
+    <!-- 現在表示中の画面 -->
+    <span class="mode-link active" aria-current="page">
+        出荷
+    </span>
+
+</nav>
+
+
+    <!-- ======================================
+         01. 品番入力エリア
+    ======================================= -->
+
+    <div class="product-entry">
+
+        <!-- 品番の項目名 -->
+        <label for="productCode">品番</label>
+
+        <!-- 品番の入力欄 -->
+        <input type="text"
+               id="productCode"
+               placeholder="品番を入力">
+
+        <!-- 検数画面専用の拡大ボタン -->
+        <button type="button"
+                id="expandButton"
+                aria-pressed="false"
+                data-phase="count">
+            拡大
+        </button>
+
+    </div>
+
+
+    <!-- ======================================
+         02. 色の追加エリア
+    ======================================= -->
+
+    <!-- 登録画面でのみ表示する -->
+    <div class="color-entry" data-phase="setup">
+
+        <!-- 色の項目名 -->
+        <label for="colorName">色</label>
+
+        <!-- 色名の入力欄 -->
+        <input type="text"
+               id="colorName"
+               placeholder="色名を入力">
+
+        <!-- 色の追加ボタン -->
+        <button type="button" id="addColor">
+            追加
+        </button>
+
+    </div>
+
+
+    <!-- ======================================
+         03. 合計枚数の表示エリア
+    ======================================= -->
+
+    <div id="summary">
+
+        <!-- 出荷予定数量の合計 -->
+        <div>
+
+            <h2>予定枚数</h2>
+
+            <span id="plannedTotal">0</span> 枚
+
+        </div>
+
+        <!-- 検数画面でのみ表示する合計枚数 -->
+        <div data-phase="count">
+
+            <h2>検数枚数</h2>
+
+            <span id="totalCount">0</span> 枚
+
+        </div>
+
+    </div>
+
+
+    <!-- ======================================
+         04. 色一覧と数量入力エリア
+    ======================================= -->
+
+    <div id="colorList">
+
+        <!--
+            JavaScriptで色と数量入力欄を追加する。
+
+            登録画面：各色の出荷予定数量を入力する。
+            検数画面：各色の実際の検数数量を表示する。
+        -->
+
+    </div>
+
+
+    <!-- ======================================
+         05. 検数開始ボタン
+    ======================================= -->
+
+    <!-- 登録画面でのみ表示する -->
+    <button type="button"
+            id="startButton"
+            data-phase="setup">
+
+        検数開始
+
+    </button>
+
+
+    <!-- ======================================
+         06. 数量加算ボタン
+    ======================================= -->
+
+    <!-- 検数画面でのみ表示する -->
+    <div id="countButtons" data-phase="count">
+
+        <!--
+            data-countに加算する数量を設定する。
+            JavaScriptでこの値を取得して加算する。
+        -->
+
+        <button data-count="1">+1</button>
+        <button data-count="5">+5</button>
+        <button data-count="10">+10</button>
+        <button data-count="15">+15</button>
+        <button data-count="20">+20</button>
+        <button data-count="30">+30</button>
+        <button data-count="40">+40</button>
+        <button data-count="50">+50</button>
+
+    </div>
+
+
+    <!-- ======================================
+         07. リセットボタン
+    ======================================= -->
+
+    <!-- 検数画面でのみ表示する -->
+    <button type="button"
+            id="resetButton"
+            data-phase="count">
+
+        リセット
+
+    </button>
+
+
+    <!-- JavaScriptファイルを読み込む -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

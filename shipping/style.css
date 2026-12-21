@@ -1,0 +1,707 @@
+/* ==========================================
+   01. アプリ全体の基本設定
+========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+
+    /* 基本文字設定 */
+    font-family: sans-serif;
+    font-size: 30px;
+
+    /* 背景色と文字色 */
+    background-color: #121212;
+    color: #FFFFFF;
+
+    /* アプリ全体の横幅 */
+    width: 100%;
+    max-width: 600px;
+
+    /* スマートフォンの表示領域に高さを合わせる */
+    height: 100vh;
+    height: 100dvh;
+
+    /* 画面中央に配置する */
+    margin: 0 auto;
+
+    /* 画面サイズに応じて余白を調整する */
+    padding: clamp(10px, 3vw, 20px);
+
+    /* 各要素を縦方向に並べる */
+    display: flex;
+    flex-direction: column;
+
+    /* 画面全体のスクロールを禁止する */
+    overflow: hidden;
+
+}
+
+/* body直下の要素が縮まないようにする */
+body > * {
+    flex-shrink: 0;
+}
+
+
+/* ==========================================
+   02. 入力欄とボタンの共通設定
+========================================== */
+
+input {
+
+    background-color: #222222;
+    color: #FFFFFF;
+
+    border: 1px solid #444444;
+    border-radius: 8px;
+
+    padding: 12px;
+    font-size: 30px;
+
+}
+
+button {
+
+    background-color: #262626;
+    color: #FFFFFF;
+
+    border: 1px solid #444444;
+    border-radius: 8px;
+
+    padding: 12px;
+    font-size: 30px;
+
+    cursor: pointer;
+
+    /* ダブルタップによる拡大を防止する */
+    touch-action: manipulation;
+
+}
+
+/* 数値入力欄の上下矢印を非表示にする */
+input[type="number"] {
+    appearance: textfield;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+
+    -webkit-appearance: none;
+    margin: 0;
+
+}
+
+
+/* ==========================================
+   03. 品番と色の入力エリア
+========================================== */
+
+.product-entry,
+.color-entry {
+
+    display: grid;
+
+    /* 項目名・入力欄・ボタンの3列構成 */
+    grid-template-columns:
+        clamp(48px, 12vw, 64px)
+        minmax(0, 1fr)
+        clamp(60px, 18vw, 70px);
+
+    align-items: center;
+
+    gap: 8px;
+    margin-bottom: 8px;
+
+    width: 100%;
+
+}
+
+/* 項目名の共通設定 */
+.product-entry label,
+.color-entry label {
+
+    font-size: clamp(20px, 5vw, 28px);
+    font-weight: bold;
+
+    text-align: left;
+    white-space: nowrap;
+
+}
+
+/* 品番入力欄と色入力欄 */
+#productCode,
+#colorName {
+
+    /* 入力欄のサイズを統一する */
+    width: 100%;
+    min-width: 0;
+    height: 54px;
+
+    margin: 0;
+    padding: 0 10px;
+
+    font-size: clamp(18px, 5vw, 26px);
+    font-weight: bold;
+
+    text-align: center;
+
+}
+
+/* 追加ボタンと拡大ボタン */
+#addColor,
+#expandButton {
+
+    width: 100%;
+    height: 54px;
+
+    padding: 0;
+    margin: 0;
+
+    font-size: clamp(18px, 5vw, 22px);
+    font-weight: bold;
+
+    /* 文字の折り返しを防止する */
+    white-space: nowrap;
+
+}
+
+
+/* ==========================================
+   04. 合計枚数の表示
+========================================== */
+
+#summary {
+
+    display: grid;
+
+    /* 登録画面では1列にする */
+    grid-template-columns: 1fr;
+
+    gap: 10px;
+    text-align: center;
+
+}
+
+/* 検数画面では2列にする */
+body[data-mode="count"] #summary {
+
+    grid-template-columns: 1fr 1fr;
+
+}
+
+/* 合計枚数の項目名 */
+h2 {
+
+    font-size: 18px;
+    margin: 12px 0 4px;
+
+}
+
+/* 合計枚数の数字 */
+#plannedTotal,
+#totalCount {
+
+    font-size: clamp(24px, 8vw, 36px);
+    font-weight: bold;
+
+}
+
+
+/* ==========================================
+   05. 超過警告
+========================================== */
+
+#warning {
+
+    background-color: #7C2D12;
+    color: #FFFFFF;
+
+    border-radius: 8px;
+
+    margin-top: 8px;
+    padding: 8px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    text-align: center;
+    overflow-wrap: anywhere;
+
+    /* 警告が多い場合は警告欄内でスクロールする */
+    max-height: 72px;
+    overflow-y: auto;
+
+}
+
+/* 警告がない場合は表示しない */
+#warning:empty {
+    display: none;
+}
+
+
+/* ==========================================
+   06. 色一覧
+========================================== */
+
+#colorList {
+
+    /* 色一覧を縦方向に並べる */
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+
+    /* 画面内の残りのスペースを使用する */
+    flex: 1;
+    min-height: 0;
+
+    /* 色一覧だけスクロールを許可する */
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    overscroll-behavior: contain;
+
+    margin-top: 12px;
+    margin-bottom: 8px;
+
+}
+
+/* 色名と数量をまとめた行 */
+.color-row {
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    flex-shrink: 0;
+
+}
+
+/* 色の選択ボタン */
+.color-button {
+
+    flex: 1;
+    min-width: 0;
+
+    min-height: 60px;
+
+    padding: 8px 12px;
+
+    font-size: clamp(22px, 5vw, 32px);
+
+    text-align: left;
+    overflow-wrap: anywhere;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 6px;
+
+}
+
+/* 完了・超過を示す文字 */
+.color-state {
+
+    font-size: 14px;
+    font-weight: bold;
+    flex-shrink: 0;
+
+}
+
+/* 状態表示が空の場合は非表示にする */
+.color-state:empty {
+    display: none;
+}
+
+
+/* ==========================================
+   07. 色の選択状態と数量照合
+========================================== */
+
+/* 選択中の色を青色にする */
+#colorList .color-button.selected {
+
+    background-color: #2563EB;
+    border-color: #2563EB;
+
+}
+
+/* 予定数量に到達した色を赤色にする */
+#colorList .color-button.complete {
+
+    background-color: #ff0000;
+    border-color: #ff0000;
+
+}
+
+/* 予定数量を超過した色を黄色にする */
+#colorList .color-button.over {
+
+    background-color: #f99e16;
+    border-color: #f99e16;
+
+}
+
+/* 完了・超過後も選択中であることを識別する */
+#colorList .color-button.selected.complete,
+#colorList .color-button.selected.over {
+
+    outline: 2px solid #60A5FA;
+    outline-offset: -3px;
+
+}
+
+
+/* ==========================================
+   08. 色別の数量入力欄
+========================================== */
+
+/* 数量入力欄の外枠 */
+.quantity-cell {
+
+    display: flex;
+    align-items: center;
+
+    width: clamp(90px, 28vw, 150px);
+    min-height: 60px;
+
+    flex-shrink: 0;
+
+    background-color: #222222;
+
+    border: 1px solid #444444;
+    border-radius: 8px;
+
+    padding: 0 8px;
+
+}
+
+/* 検数画面では予定数量も表示するため幅を広げる */
+body[data-mode="count"] .quantity-cell {
+
+    width: clamp(132px, 43vw, 220px);
+
+}
+
+/* 数量入力欄 */
+.quantity-cell input {
+
+    width: 100%;
+    min-width: 0;
+
+    flex: 1;
+
+    background-color: transparent;
+
+    border: none;
+
+    padding: 8px 0;
+
+    text-align: right;
+
+    font-size: clamp(20px, 6vw, 32px);
+    font-weight: bold;
+
+}
+
+/* 検数画面で表示する予定数量 */
+.plan-value {
+
+    flex-shrink: 0;
+
+    padding-left: 6px;
+
+    color: #AAAAAA;
+
+    font-size: clamp(14px, 4vw, 22px);
+
+    white-space: nowrap;
+
+}
+
+
+/* ==========================================
+   09. 加算ボタン
+========================================== */
+
+#countButtons {
+
+    display: grid;
+
+    /* 横4列 */
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: clamp(4px, 2vw, 10px);
+
+    margin-top: 8px;
+
+}
+
+/* 加算ボタンの個別設定 */
+#countButtons button {
+
+    /* 画面幅と高さに応じてサイズを調整する */
+    height: clamp(46px, min(16vw, 11dvh), 80px);
+
+    font-size: clamp(22px, 7vw, 40px);
+    font-weight: bold;
+
+    padding: 4px;
+
+    /* 連打による文字選択を防止する */
+    -webkit-user-select: none;
+    user-select: none;
+
+}
+
+
+/* ==========================================
+   10. リセットボタン
+========================================== */
+
+#resetButton {
+
+    width: 100%;
+    height: 40px;
+
+    margin-top: 12px;
+
+    background-color: #8B2020;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    padding: 0;
+
+}
+
+
+/* ==========================================
+   11. 検数開始ボタン
+========================================== */
+
+#startButton {
+
+    width: 100%;
+    height: 50px;
+
+    background-color: #2563EB;
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 22px;
+    font-weight: bold;
+
+}
+
+
+/* ==========================================
+   12. 結果確認・拡大モード
+========================================== */
+
+/* 加算ボタンを非表示にする */
+body.expanded #countButtons {
+    display: none;
+}
+
+/* リセットボタンを非表示にする */
+body.expanded #resetButton {
+    display: none;
+}
+
+/* 拡大ボタンの色を変更する */
+body.expanded #expandButton {
+    background-color: #2563EB;
+}
+
+/* 色一覧の間隔を狭くする */
+body.expanded #colorList {
+    gap: 4px;
+}
+
+/* 各色のボタンを小さくする */
+body.expanded .color-button {
+
+    min-height: 36px;
+
+    font-size: 20px;
+    padding: 6px 10px;
+
+}
+
+/* 数量入力欄の外枠を小さくする */
+body.expanded .quantity-cell {
+
+    min-height: 36px;
+
+}
+
+/* 数量入力欄を小さくする */
+body.expanded .quantity-cell input {
+
+    font-size: 20px;
+    padding: 4px 0;
+
+}
+
+/* 予定数量の表示を小さくする */
+body.expanded .plan-value {
+
+    font-size: 16px;
+
+}
+
+
+/* ==========================================
+   13. 登録画面と検数画面の切り替え
+========================================== */
+
+/* 登録画面では検数専用の要素を非表示にする */
+body[data-mode="setup"] [data-phase="count"] {
+
+    display: none !important;
+
+}
+
+/* 検数画面では登録専用の要素を非表示にする */
+body[data-mode="count"] [data-phase="setup"] {
+
+    display: none !important;
+
+}
+
+
+/* ==========================================
+   14. 小さいスマートフォンへの対応
+========================================== */
+
+@media (max-width: 360px) {
+
+    /* 入力欄とボタンの高さを縮小する */
+    #productCode,
+    #colorName,
+    #addColor,
+    #expandButton {
+
+        height: 46px;
+
+    }
+
+    /* 色一覧の高さを縮小する */
+    .color-button,
+    .quantity-cell {
+
+        min-height: 50px;
+
+    }
+
+    /* 加算ボタンの文字を縮小する */
+    #countButtons button {
+
+        font-size: 24px;
+
+    }
+
+}
+
+
+/* ==========================================
+   15. 画面の高さが小さい場合の例外設定
+========================================== */
+
+@media (max-height: 560px) {
+
+    /* 横向きの場合などは全体のスクロールを許可する */
+    body {
+
+        height: auto;
+        min-height: 100dvh;
+
+        overflow-y: auto;
+
+    }
+
+    /* 色一覧の高さを制限する */
+    #colorList {
+
+        flex: none;
+        max-height: 160px;
+
+    }
+
+}
+/* ==========================================
+   入荷・出荷の画面切り替え
+========================================== */
+
+/* 切り替えボタン全体の配置 */
+.mode-switch {
+
+    /* 入荷と出荷を横2列に配置する */
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    /* ボタン同士の間隔 */
+    gap: 4px;
+
+    /* 背景色と角の丸み */
+    background-color: #222222;
+    border-radius: 8px;
+
+    /* 内側と下側の余白 */
+    padding: 4px;
+    margin-bottom: 12px;
+
+}
+
+/* 切り替えボタンの共通設定 */
+.mode-link {
+
+    /* サイズ設定 */
+    width: 100%;
+    height: 32px;
+
+    /* 文字を中央に配置する */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* 文字の大きさと太さ */
+    font-size: 18px;
+    font-weight: bold;
+
+    /* 文字色と背景色 */
+    color: #AAAAAA;
+    background-color: transparent;
+
+    /* リンクの下線を削除する */
+    text-decoration: none;
+
+    /* 角を丸くする */
+    border-radius: 6px;
+
+    /* 連続タップによる拡大を防止する */
+    touch-action: manipulation;
+
+}
+
+/* 現在表示しているカウンター */
+.mode-link.active {
+
+    background-color: #2563EB;
+    color: #FFFFFF;
+
+}
+
+/* 拡大モード中は切り替えボタンを非表示にする */
+body.expanded .mode-switch {
+
+    display: none;
+
+}
